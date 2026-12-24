@@ -1,18 +1,13 @@
-import numpy as np
+import math
 
-def entropy_node(y: list[int]) -> float:
-    """
-    Returns the Shannon entropy as a Python float.
-    """
-    y = np.array(y, dtype=float)
-
+def entropy_node(y):
     if len(y) == 0:
         return 0.0
-
-    _, counts = np.unique(y, return_counts=True)
-
-    probabilities = counts / len(y)
-
-    entropy = -np.sum(probabilities * np.log2(probabilities))
-
-    return float(entropy)
+    counts = {}
+    for label in y:
+        counts[label] = counts.get(label, 0) + 1
+    entropy = 0.0
+    for count in counts.values():
+        probability = count / len(y)
+        entropy -= probability * math.log2(probability)
+    return entropy
