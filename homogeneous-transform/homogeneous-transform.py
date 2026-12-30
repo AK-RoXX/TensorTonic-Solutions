@@ -1,6 +1,28 @@
 import numpy as np
 
 def apply_homogeneous_transform(T: list, points: list) -> np.ndarray:
+    T = np.asarray(T, dtype=float)
+    points = np.asarray(points, dtype=float)
+
+    # convert single point into (1, 3)
+    single_point = points.ndim == 1
+    points = np.atleast_2d(points)
+
+    # add homogeneous coordinate
+    points_h = np.c_[points, np.ones(len(points))]
+
+    # vectorized transformation
+    result = points_h @ T.T
+
+    # extract first 3 coordinates
+    result = result[:, :3]
+
+    return result[0] if single_point else result
+
+'''
+import numpy as np
+
+def apply_homogeneous_transform(T: list, points: list) -> np.ndarray:
     """
     Returns transformed points with shape (3,) or (N, 3).
     """
@@ -25,3 +47,4 @@ def apply_homogeneous_transform(T: list, points: list) -> np.ndarray:
 
     # preserve original input shape
     return result[0] if single_point else result
+'''
