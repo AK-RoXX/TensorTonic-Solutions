@@ -1,5 +1,10 @@
 def dot_product(x: list, y: list) -> float:
+    return sum(a * b for a, b in zip(x, y))
+    
+''''
+def dot_product(x: list, y: list) -> float:
     return float(np.sum(np.asarray(x) * np.asarray(y)))
+'''
 
 '''
 import numpy as np
@@ -7,7 +12,6 @@ import numpy as np
 def dot_product(x: list, y: list) -> float:
     return float(np.dot(x, y))
 '''
-
 
 '''
 import numpy as np
